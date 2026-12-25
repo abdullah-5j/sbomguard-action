@@ -1,0 +1,73 @@
+name: Test SBOMGuard Action
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-22.04-arm, macos-15-intel, macos-15, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test integrity, input validation and policies
+        run: node --test test/action.test.js
+      - name: Allow a review by default
+        id: allowed
+        uses: ./
+        with:
+          source-a: test/review/a.json
+          source-b: test/review/b.json
+          merged: test/review/merged.json
+      - name: Expect strict policy to block the same merge
+        id: blocked
+        uses: ./
+        continue-on-error: true
+        with:
+          source-a: test/review/a.json
+          source-b: test/review/b.json
+          merged: test/review/merged.json
+          policy: strict
+      - name: Expect invalid JSON to fail
+        id: invalid
+        uses: ./
+        continue-on-error: true
+        with:
+          source-a: test/review/a.json
+          source-b: test/review/b.json
+          merged: README.md
+      - name: Assert GitHub outcomes, outputs and reports
+        shell: bash
+        env:
+          ALLOWED: ${{ toJSON(steps.allowed) }}
+          BLOCKED: ${{ toJSON(steps.blocked) }}
+          INVALID: ${{ toJSON(steps.invalid) }}
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          for (const [key, exit] of [['ALLOWED', 0], ['BLOCKED', 1], ['INVALID', 2]]) {
+            const { outcome, outputs } = JSON.parse(process.env[key]);
+            assert.equal(outcome, exit === 0 ? 'success' : 'failure');
+            assert.equal(outputs['exit-code'], String(exit));
+            if (exit === 2) {
+              assert.ok(!outputs.report);
+              continue;
+            }
+            assert.equal(outputs.verdict, 'Review');
+            assert.equal(outputs.findings, '2');
+            assert.equal(outputs.coverage, 'complete');
+            const report = JSON.parse(require('node:fs').readFileSync(outputs.report, 'utf8'));
+            assert.equal(report.exit_code, exit);
+            assert.deepEqual(report.findings.map(f => f.code).sort(), ['SG008', 'SG009']);
+          }
+          JS

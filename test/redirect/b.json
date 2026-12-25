@@ -1,0 +1,28 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "worker",
+      "bom-ref": "worker",
+      "version": "1"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "cache",
+      "bom-ref": "cache",
+      "version": "1"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "worker",
+      "dependsOn": [
+        "cache"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+name: SBOMGuard
+description: Check a CycloneDX merge for missing packages, redirected dependencies and changes in application reachability.
+author: Muhammad Abdullah
+branding:
+  icon: shield
+  color: blue
+inputs:
+  source-a:
+    description: First source CycloneDX 1.6 JSON file in the workspace.
+    required: true
+  source-b:
+    description: Second source CycloneDX 1.6 JSON file in the workspace.
+    required: true
+  merged:
+    description: Merged CycloneDX 1.6 JSON file in the workspace.
+    required: true
+  policy:
+    description: 'When to block reviews. Choose default, strict, graph or assembly.'
+    default: default
+    required: false
+outputs:
+  verdict:
+    description: Pass, Review or Inconsistent for a completed comparison.
+  exit-code:
+    description: '0 for allowed, 1 for blocked, 2 for input or execution errors.'
+  findings:
+    description: Number of findings across all levels.
+  coverage:
+    description: Link comparison coverage status.
+  report:
+    description: Absolute path to the JSON report on this runner, including blocked comparisons.
+runs:
+  using: node24
+  main: index.js

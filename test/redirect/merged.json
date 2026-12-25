@@ -1,0 +1,83 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "components": [
+    {
+      "type": "application",
+      "name": "gateway",
+      "bom-ref": "gateway",
+      "version": "1"
+    },
+    {
+      "type": "library",
+      "name": "feature",
+      "bom-ref": "feature",
+      "version": "1"
+    },
+    {
+      "type": "library",
+      "name": "codec",
+      "bom-ref": "codec",
+      "version": "1"
+    },
+    {
+      "type": "library",
+      "name": "runtime",
+      "bom-ref": "runtime-a",
+      "version": "1",
+      "purl": "pkg:generic/runtime@1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "runtime",
+      "bom-ref": "runtime-b",
+      "version": "1",
+      "purl": "pkg:generic/runtime@1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "name": "worker",
+      "bom-ref": "worker",
+      "version": "1"
+    },
+    {
+      "type": "library",
+      "name": "cache",
+      "bom-ref": "cache",
+      "version": "1"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "gateway",
+      "dependsOn": [
+        "feature",
+        "runtime-a"
+      ]
+    },
+    {
+      "ref": "feature",
+      "dependsOn": [
+        "cache"
+      ]
+    },
+    {
+      "ref": "worker",
+      "dependsOn": [
+        "cache"
+      ]
+    }
+  ]
+}

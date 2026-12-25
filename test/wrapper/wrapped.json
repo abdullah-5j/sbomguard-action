@@ -1,0 +1,60 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "bundle",
+      "bom-ref": "w",
+      "version": "1.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "scheduler",
+      "bom-ref": "y",
+      "version": "1.0.0",
+      "purl": "pkg:generic/scheduler@1.0.0"
+    },
+    {
+      "type": "application",
+      "name": "worker",
+      "bom-ref": "b"
+    },
+    {
+      "type": "library",
+      "name": "format",
+      "bom-ref": "x",
+      "version": "1.0.0",
+      "purl": "pkg:generic/format@1.0.0"
+    },
+    {
+      "type": "application",
+      "name": "catalog",
+      "bom-ref": "a"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "a",
+      "dependsOn": [
+        "x"
+      ]
+    },
+    {
+      "ref": "b",
+      "dependsOn": [
+        "y"
+      ]
+    },
+    {
+      "ref": "w",
+      "dependsOn": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}

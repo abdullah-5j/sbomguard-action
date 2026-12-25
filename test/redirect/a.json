@@ -1,0 +1,48 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "gateway",
+      "bom-ref": "gateway",
+      "version": "1"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "feature",
+      "bom-ref": "feature",
+      "version": "1"
+    },
+    {
+      "type": "library",
+      "name": "codec",
+      "bom-ref": "codec",
+      "version": "1"
+    },
+    {
+      "type": "library",
+      "name": "runtime",
+      "bom-ref": "runtime",
+      "version": "1",
+      "purl": "pkg:generic/runtime@1"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "gateway",
+      "dependsOn": [
+        "feature",
+        "runtime"
+      ]
+    },
+    {
+      "ref": "feature",
+      "dependsOn": [
+        "codec"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "components": [
+    {
+      "type": "application",
+      "name": "checkout",
+      "bom-ref": "checkout",
+      "version": "1"
+    },
+    {
+      "type": "application",
+      "name": "catalog",
+      "bom-ref": "catalog",
+      "version": "1"
+    },
+    {
+      "type": "library",
+      "name": "transport",
+      "bom-ref": "tx-1",
+      "version": "1"
+    },
+    {
+      "type": "library",
+      "name": "delivery",
+      "bom-ref": "tx-2",
+      "version": "1"
+    },
+    {
+      "type": "library",
+      "name": "receipt",
+      "bom-ref": "receipt",
+      "version": "1"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "checkout",
+      "dependsOn": [
+        "tx-1"
+      ]
+    },
+    {
+      "ref": "catalog",
+      "dependsOn": [
+        "tx-2"
+      ]
+    },
+    {
+      "ref": "tx-1",
+      "dependsOn": [
+        "receipt"
+      ]
+    },
+    {
+      "ref": "tx-2",
+      "dependsOn": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "worker",
+      "bom-ref": "root"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "scheduler",
+      "bom-ref": "dep",
+      "version": "1.0.0",
+      "purl": "pkg:generic/scheduler@1.0.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "root",
+      "dependsOn": [
+        "dep"
+      ]
+    },
+    {
+      "ref": "dep",
+      "dependsOn": []
+    }
+  ]
+}

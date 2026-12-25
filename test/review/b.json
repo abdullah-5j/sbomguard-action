@@ -1,0 +1,32 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "catalog",
+      "bom-ref": "catalog",
+      "version": "1"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "transport",
+      "bom-ref": "tx",
+      "version": "1"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "catalog",
+      "dependsOn": [
+        "tx"
+      ]
+    },
+    {
+      "ref": "tx",
+      "dependsOn": []
+    }
+  ]
+}
