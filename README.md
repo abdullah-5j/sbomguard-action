@@ -2,9 +2,34 @@
 
 [![Test SBOMGuard Action](https://github.com/abdullah-5j/sbomguard-action/actions/workflows/test.yml/badge.svg)](https://github.com/abdullah-5j/sbomguard-action/actions/workflows/test.yml)
 
-**Did your SBOM merge change which application depends on a package?** Compare two source CycloneDX 1.6 JSON files with the merged file before publishing it. [SBOMGuard](https://github.com/abdullah-5j/SBOMGuard) checks for missing packages, redirected dependencies and changes in reachability.
+Check whether a merge changed which application depends on a package. This Action runs the [SBOMGuard CLI](https://github.com/abdullah-5j/SBOMGuard) on your runner and writes the verdict, finding count and link coverage to the job summary.
 
-In the [review example](test/review), every package survives. One dependency moves between two copies of `transport`. Now `catalog` reaches `receipt` and `checkout` loses its path. The Action reports two findings even though the package count stayed the same.
+[**GitHub Marketplace**](https://github.com/marketplace/actions/sbomguard) · [Interactive demo](https://writeups.abdullah5j.me/writeups/research/sbomguard/#try-the-merge) · [Download the standalone CLI](https://github.com/abdullah-5j/SBOMGuard#try-it) · [Research and limits](https://github.com/abdullah-5j/SBOMGuard/blob/main/docs/phase-25.md)
+
+## Already have a merge job?
+
+Add this step after the merger. Replace the paths with your two source files and the merged **CycloneDX 1.6 JSON** file. No token or Rust installation is required.
+
+```yaml
+- name: Check the merged SBOM
+  id: sbom
+  uses: abdullah-5j/sbomguard-action@v1.0.0
+  with:
+    source-a: sboms/checkout.cdx.json
+    source-b: sboms/catalog.cdx.json
+    merged: sboms/merged.cdx.json
+    policy: default
+```
+
+In the [worked example](test/review), all five components survive. The dependency on `receipt` moves from `checkout` to `catalog`. The [example workflow](https://github.com/abdullah-5j/SBOMGuard/blob/main/.github/workflows/action-example.yml) checks both findings in the [JSON report](https://writeups.abdullah5j.me/assets/research/sbomguard/paths/default.json).
+
+```text
+Review | 2 finding(s)
+SG008  catalog@1 now reaches receipt@1
+SG009  checkout@1 no longer reaches receipt@1
+```
+
+**The default policy allows this Review.** Set `policy: strict` to fail the same step. [Compare policies](#choose-a-policy) · [Save a report even on failure](#read-the-results)
 
 ## Check a merge
 
@@ -24,7 +49,7 @@ jobs:
           persist-credentials: false
       - name: Verify dependency paths
         id: sbom
-        uses: abdullah-5j/sbomguard-action@v1.0.0
+        uses: abdullah-5j/sbomguard-action@5c238a320d8a5067509eb9a23af0b9bf68595e3e # v1.0.0
         with:
           source-a: sboms/checkout.cdx.json
           source-b: sboms/catalog.cdx.json
@@ -79,4 +104,4 @@ Use a runner supporting Node 24 actions and system tar. Tested platforms are Lin
 
 Run `node --test test/action.test.js` with Node 24 and network access. The [CI matrix](.github/workflows/test.yml) also invokes the Action through GitHub's runner. The small test cases are adapted from [SBOMGuard's examples](https://github.com/abdullah-5j/SBOMGuard/tree/v1.0.0/examples).
 
-[MIT license](LICENSE) · [Report an issue](https://github.com/abdullah-5j/sbomguard-action/issues) · [CLI and research](https://github.com/abdullah-5j/SBOMGuard)
+[MIT license](LICENSE) · [Report an issue](https://github.com/abdullah-5j/sbomguard-action/issues) · [CLI and research](https://github.com/abdullah-5j/SBOMGuard) · [Paper (PDF)](https://github.com/abdullah-5j/SBOMGuard/blob/main/paper/SBOMGuard-1.0.0.pdf) · [Verox writeup](https://writeups.abdullah5j.me/writeups/research/sbomguard/)
